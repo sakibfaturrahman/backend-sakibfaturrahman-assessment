@@ -11,11 +11,9 @@ const hashPassword = (pw) => bcrypt.hash(pw, saltRounds);
 const comparePassword = (pw, hash) => bcrypt.compare(pw, hash);
 
 const generateAccessToken = (user) => {
-  return jwt.sign(
-    { sub: user._id, role: user.role },
-    config.jwt.accessSecret, // ✅ gunakan accessSecret
-    { expiresIn: config.jwt.accessExpiresIn } // ✅ gunakan accessExpiresIn
-  );
+  return jwt.sign({ sub: user._id, role: user.role }, config.jwt.accessSecret, {
+    expiresIn: config.jwt.accessExpiresIn,
+  });
 };
 
 const generateRefreshToken = async (user) => {

@@ -15,7 +15,7 @@ const connectDB = async () => {
     }
   } catch (err) {
     console.error("MongoDB Connection Error:", err.message);
-    process.exit(1); // hentikan server agar tidak lanjut tanpa DB
+    process.exit(1); // stop server agar tidak lanjut tanpa DB
   }
 };
 

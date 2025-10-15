@@ -1,7 +1,7 @@
 const { validationResult } = require("express-validator");
 const authService = require("../services/auth.service");
 
-// === REGISTER / SIGNUP ===
+// signup
 const signup = async (req, res) => {
   try {
     const errors = validationResult(req);
@@ -32,7 +32,7 @@ const signup = async (req, res) => {
   }
 };
 
-// === LOGIN ===
+// login
 const login = async (req, res) => {
   try {
     const errors = validationResult(req);
@@ -72,7 +72,7 @@ const login = async (req, res) => {
   }
 };
 
-// === REFRESH TOKEN ===
+// r token
 const refresh = async (req, res) => {
   try {
     const { refreshToken } = req.body;
@@ -91,7 +91,7 @@ const refresh = async (req, res) => {
   }
 };
 
-// === LOGOUT ===
+// logout
 const logout = async (req, res) => {
   try {
     const { refreshToken } = req.body;

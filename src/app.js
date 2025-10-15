@@ -8,7 +8,7 @@ const rateLimiter = require("./middlewares/rate.middleware");
 const routes = require("./routes");
 const connectDB = require("./config/database");
 
-dotenv.config(); // load .env lebih awal
+dotenv.config(); // load env
 
 const app = express();
 
